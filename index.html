@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>协作消息板</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="board.js"></script>
+  </head>
+  <body>
+    <div id="app">
+      <aside id="sidebar">
+        <div class="brand">
+          <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="11" fill="#176c59" />
+            <path d="M9 10h12a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-6l-5 4v-4a2 2 0 0 1-2-2v-8z" fill="white" />
+            <circle cx="25" cy="11" r="5.5" fill="#c2ef93" stroke="#176c59" stroke-width="2" /></svg
+          ><strong>协作消息板</strong
+          ><button class="mobile closeRail plain" data-icon="close" aria-label="收起菜单"></button>
+        </div>
+        <div id="conn"><i></i><span>连接本机中</span></div>
+        <nav id="views" aria-label="动态筛选">
+          <button data-view="all" data-icon="chat">全部动态</button>
+          <button data-view="inbox" data-icon="inbox">
+            发给我的<span id="inboxN" class="num"></span>
+          </button>
+          <button data-view="approval" data-icon="check">
+            审批记录<span id="todoN" class="num warm"></span>
+          </button>
+        </nav>
+        <div class="caption">成员 <span></span></div>
+        <nav id="members" aria-label="按成员筛选"></nav>
+        <div class="bottom">
+          <a class="planner" href="/planner.html" target="_blank" rel="noopener" data-icon="draft"
+            >任务起草</a
+          >
+          <button disabled id="join" data-icon="plug">连接 Agent</button>
+          <button id="settings" data-icon="gear">本机设置</button>
+        </div>
+      </aside>
+      <main>
+        <header>
+          <button id="showSide" class="plain mobile" aria-label="打开菜单" data-icon="menu"></button>
+          <div class="headline">
+            <h1 id="title">全部动态</h1>
+            <p id="subtitle"></p>
+          </div>
+          <button
+            id="searchToggle"
+            class="plain"
+            data-icon="search"
+            aria-label="搜索消息"
+            title="搜索消息"
+          ></button>
+          <button id="showTasks" class="plain compact" data-icon="list" aria-label="查看任务"></button>
+          <button class="new accent" data-icon="plus">派任务</button>
+        </header>
+        <div id="searchBox" hidden>
+          <input
+            id="search"
+            type="search"
+            placeholder="搜索当前视图中的文字、任务或成员"
+            aria-label="搜索消息"
+          /><button class="plain" id="endSearch" data-icon="close" aria-label="清空并关闭搜索"></button>
+        </div>
+        <div id="banner" hidden role="alert"></div>
+        <button id="pending" hidden></button>
+        <div id="taskBar" class="row" hidden></div>
+        <section id="scroller" aria-label="消息记录"><div id="stream"></div></section>
+        <div class="foot">
+          <button id="toBottom" hidden data-icon="down">查看新消息</button>
+          <form id="compose">
+            <div id="context" hidden>
+              <span></span
+              ><button
+                id="unreply"
+                aria-label="取消引用"
+                type="button"
+                class="plain"
+                data-icon="close"
+              ></button>
+            </div>
+            <textarea
+              id="body"
+              rows="2"
+              maxlength="8000"
+              placeholder="写下你的想法，或询问当前进度…"
+              aria-label="消息内容"
+            ></textarea>
+            <div class="toolbar">
+              <label
+                ><span>发给</span
+                ><select id="target" aria-label="收件人">
+                  <option value="all">所有人</option>
+                </select></label
+              >
+              <small>全员可见</small><span class="grow"></span
+              ><small class="shortcut">Ctrl + Enter</small>
+              <button type="submit" class="accent" id="send" data-icon="send">发送</button>
+            </div>
+          </form>
+        </div>
+      </main>
+      <aside id="rail">
+        <div class="row railTitle">
+          <h2 data-icon="list">任务进度</h2>
+          <button class="compact plain closeRail" data-icon="close" aria-label="收起任务"></button>
+        </div>
+        <div id="counts"></div>
+        <div id="filter">
+          <button data-filter="all" class="active">全部</button><button data-filter="open">未完成</button
+          ><button data-filter="done">已结束</button>
+        </div>
+        <div id="tasks"></div>
+        <div class="railNote">进度来自主动汇报。分派任务后，需要对应 Agent 读取并接手。</div>
+      </aside>
+      <button id="shade" class="closeRail" aria-label="关闭侧栏" hidden></button>
+    </div>
+    <dialog id="dialog">
+      <div class="row dialogTitle">
+        <h2 id="modalTitle"></h2>
+        <button class="plain" id="closeDialog" aria-label="关闭窗口" data-icon="close"></button>
+      </div>
+      <div id="modal"></div>
+      <p id="err" role="alert"></p>
+    </dialog>
+    <div id="toast" hidden role="status"></div>
+  </body>
+</html>

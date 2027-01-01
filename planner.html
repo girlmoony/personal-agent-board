@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>协作草稿 · 消息板</title>
+    <link rel="stylesheet" href="planner.css" />
+    <script defer src="planner.js"></script>
+  </head>
+  <body>
+    <main>
+      <header><a href="/">← 返回消息板</a><span>仅在本页编辑 · 刷新后清空</span></header>
+      <h1>协作草稿</h1>
+      <p>写下目标，选择交给谁。确认预览后，复制到对方的会话中。</p>
+      <nav aria-label="协作步骤">
+        <button data-step="1" aria-pressed="true"><span>01</span>任意任务</button>
+        <button data-step="2" aria-pressed="false"><span>02</span>独立复核</button>
+        <button data-step="3" aria-pressed="false"><span>03</span>汇总交接</button>
+      </nav>
+      <div class="panels">
+        <section>
+          <div class="row">
+            <h2>准备内容</h2>
+            <div><button id="example">读书会示例</button><button id="clear">清空</button></div>
+          </div>
+          <label
+            >交给谁<input id="recipient" autocomplete="off" placeholder="填写名称或角色，例如策划人"
+          /></label>
+          <label
+            >任务目标<textarea
+              id="goal"
+              rows="3"
+              autocomplete="off"
+              placeholder="想完成什么？怎样判断结果合格？"
+            ></textarea>
+          </label>
+          <label
+            >要求与限制（选填）<textarea
+              id="notes"
+              rows="2"
+              autocomplete="off"
+              placeholder="时间、受众、形式或不能做的事"
+            ></textarea>
+          </label>
+          <label hidden
+            >待复核的初稿<textarea
+              id="draft"
+              rows="4"
+              autocomplete="off"
+              placeholder="仅粘贴允许分享的初稿内容"
+            ></textarea>
+          </label>
+          <label hidden
+            >复核意见<textarea
+              id="review"
+              rows="4"
+              autocomplete="off"
+              placeholder="仅粘贴允许分享的复核意见"
+            ></textarea>
+          </label>
+        </section>
+        <section class="result">
+          <div class="row">
+            <h2 id="previewTitle">发送前预览</h2>
+            <span id="count"></span>
+          </div>
+          <textarea
+            id="preview"
+            rows="10"
+            aria-labelledby="previewTitle"
+            readonly
+            placeholder="先填写任务目标，或试试读书会示例。"
+          ></textarea>
+          <p>本页不读取消息板，也不会自动发送。请先检查草稿是否包含隐私信息。</p>
+          <button id="copy" disabled>复制草稿</button>
+          <p id="status" role="status"></p>
+        </section>
+      </div>
+      <noscript>请启用 JavaScript 后使用草稿工具。</noscript>
+    </main>
+  </body>
+</html>

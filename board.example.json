@@ -1,0 +1,8 @@
+{
+  "agents": {
+    "codex": "Codex",
+    "claude": "Claude",
+    "gemini": "Gemini",
+    "reviewer": "Reviewer"
+  }
+}

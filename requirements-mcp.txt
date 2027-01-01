@@ -1,0 +1,2 @@
+# Optional stdio transport only. The local web UI and CLI use Python's standard library.
+mcp>=1.28.1,<2

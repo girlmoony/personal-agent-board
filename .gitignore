@@ -1,0 +1,34 @@
+# Local conversations, approvals, exports and identities
+/data/
+board.json
+board-export-*.json
+*.sqlite*
+*.db
+*.db-*
+*.log
+.env
+.env.*
+*.pem
+*.key
+
+# Per-machine integrations and editor state
+/.mcp.json
+/.codex/
+/.agents/
+/.claude/
+/.gemini/
+/.vscode/
+/.idea/
+.DS_Store
+Thumbs.db
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+dist/
+build/
+*.egg-info/
